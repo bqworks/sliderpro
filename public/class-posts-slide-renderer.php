@@ -178,7 +178,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 		$image_size = $tag_arg !== false ? $tag_arg : 'full';
 		$image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), $image_size );
 
-		return $image_src[0];
+		return esc_url( $image_src[0] );
 	}
 
 	/**
@@ -198,7 +198,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 		$image_alt = get_post_meta( get_post_thumbnail_id( $post->ID ), '_wp_attachment_image_alt' );
 		$image_alt_value = ! empty ( $image_alt ) ? $image_alt[0] : '';
 
-		return $image_alt_value;
+		return esc_html( $image_alt_value );
 	}
 
 	/**
@@ -217,7 +217,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 
 		$image_data = get_post( get_post_thumbnail_id(), ARRAY_A );
 
-		return $image_data['post_title'];
+		return esc_html( $image_data['post_title'] );
 	}
 
 	/**
@@ -236,7 +236,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 
 		$image_data = get_post( get_post_thumbnail_id(), ARRAY_A );
 
-		return $image_data['post_content'];
+		return wp_kses_post( $image_data['post_content'] );
 	}
 
 	/**
@@ -255,7 +255,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 
 		$image_data = get_post( get_post_thumbnail_id(), ARRAY_A );
 
-		return $image_data['post_excerpt'];
+		return wp_kses_post( $image_data['post_excerpt'] );
 	}
 
 	/**
@@ -268,7 +268,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The title.
 	 */
 	protected function render_title( $tag_arg, $post ) {
-		return get_the_title();
+		return esc_html( get_the_title() );
 	}
 
 	/**
@@ -281,7 +281,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The link HTML.
 	 */
 	protected function render_link( $tag_arg, $post ) {
-		$link = '<a href="' . get_permalink( $post->ID ) . '">' . $post->post_title . '</a>';
+		$link = '<a href="' . esc_url( get_permalink( $post->ID ) ) . '">' . esc_html( $post->post_title ) . '</a>';
 
 		return $link;
 	}
@@ -296,7 +296,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The link.
 	 */
 	protected function render_link_url( $tag_arg, $post ) {
-		return get_permalink( $post->ID );
+		return esc_url( get_permalink( $post->ID ) );
 	}
 
 	/**
@@ -311,7 +311,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	protected function render_date( $tag_arg, $post ) {
 		$date_format = $tag_arg !== false ? $tag_arg : get_option( 'date_format' );
 		
-		return get_post_time( $date_format, false, $post->ID, true );
+		return esc_html( get_post_time( $date_format, false, $post->ID, true ) );
 	}
 
 	/**
@@ -324,7 +324,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The excerpt.
 	 */
 	protected function render_excerpt( $tag_arg, $post ) {
-		return $post->post_excerpt;
+		return wp_kses_post( $post->post_excerpt );
 	}
 
 	/**
@@ -337,7 +337,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The content.
 	 */
 	protected function render_content( $tag_arg, $post ) {
-		return $post->post_content;
+		return wp_kses_post( $post->post_content );
 	}
 
 	/**
@@ -353,7 +353,7 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 		$categories = get_the_category( $post->ID );
 		$category = ! empty( $categories ) ? $categories[0]->name : '';
 
-		return $category;
+		return esc_html( $category );
 	}
 
 	/**
@@ -373,6 +373,6 @@ class BQW_SP_Posts_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 			$value = ! empty( $values ) ? $values[0] : '';
 		}
 
-		return $value;
+		return esc_html( $value );
 	}
 }

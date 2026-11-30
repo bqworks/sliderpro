@@ -144,7 +144,7 @@ class BQW_SP_Gallery_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 		$image_size = $tag_arg !== false ? $tag_arg : 'full';
 		$image_src = wp_get_attachment_image_src( $image->ID, $image_size );
 
-		return $image_src[0];
+		return esc_url( $image_src[0] );
 	}
 
 	/**
@@ -157,7 +157,7 @@ class BQW_SP_Gallery_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The image alt.
 	 */
 	protected function render_image_alt( $tag_arg, $image ) {
-		return $image->alt;
+		return esc_html( $image->alt );
 	}
 
 	/**
@@ -170,7 +170,7 @@ class BQW_SP_Gallery_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The image title.
 	 */
 	protected function render_image_title( $tag_arg, $image ) {
-		return $image->post_title;
+		return esc_html( $image->post_title );
 	}
 
 	/**
@@ -183,6 +183,6 @@ class BQW_SP_Gallery_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The image description.
 	 */
 	protected function render_image_description( $tag_arg, $image ) {
-		return $image->post_content;
+		return wp_kses_post( $image->post_content );
 	}
 }

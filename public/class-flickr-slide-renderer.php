@@ -137,7 +137,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	protected function render_image( $tag_arg, $photo ) {
 		$image_size = $tag_arg !== false ? $tag_arg : 'medium';
 		$image_src = $this->flickr_instance->get_photo_url( $photo, $image_size );
-		$image_full = '<img src="' . $image_src . '" />';
+		$image_full = '<img src="' . esc_url( $image_src ) . '" />';
 
 		return $image_full;
 	}
@@ -155,7 +155,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 		$image_size = $tag_arg !== false ? $tag_arg : 'medium';
 		$image_src = $this->flickr_instance->get_photo_url( $photo, $image_size );
 
-		return $image_src;
+		return esc_url( $image_src );
 	}
 
 	/**
@@ -168,7 +168,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The photo title.
 	 */
 	protected function render_image_title( $tag_arg, $photo ) {
-		return $photo['title'];
+		return esc_html( $photo['title'] );
 	}
 
 	/**
@@ -181,7 +181,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The photo description.
 	 */
 	protected function render_image_description( $tag_arg, $photo ) {
-		return $photo['description']['_content'];
+		return wp_kses_post( $photo['description']['_content'] );
 	}
 
 	/**
@@ -194,7 +194,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The photo link.
 	 */
 	protected function render_image_link( $tag_arg, $photo ) {
-		return 'http://www.flickr.com/photos/' . $photo['owner'] . '/' . $photo['id'] . '/';
+		return esc_url( 'http://www.flickr.com/photos/' . $photo['owner'] . '/' . $photo['id'] . '/' );
 	}
 
 	/**
@@ -220,7 +220,7 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The owner's username.
 	 */
 	protected function render_username( $tag_arg, $photo ) {
-		return $photo['ownername'];
+		return esc_html( $photo['ownername'] );
 	}
 
 	/**
@@ -233,6 +233,6 @@ class BQW_SP_Flickr_Slide_Renderer extends BQW_SP_Dynamic_Slide_Renderer {
 	 * @return string          The owner's profile link.
 	 */
 	protected function render_user_link( $tag_arg, $photo ) {
-		return 'http://www.flickr.com/people/' . $photo['owner'] . '/';
+		return esc_url( 'http://www.flickr.com/people/' . $photo['owner'] . '/' );
 	}
 }
